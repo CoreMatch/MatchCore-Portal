@@ -279,25 +279,25 @@ def lockup_colors(variant):
 
 def make_svgs():
     out = {}
-    out["master/matchcore-symbol-master.svg"] = svg_doc(
+    out["master/matchcore-org-symbol-master.svg"] = svg_doc(
         CANVAS, CANVAS, symbol_body(COLORS["primary"]))
-    out["master/matchcore-horizontal-master.svg"] = svg_doc(
+    out["master/matchcore-org-horizontal-master.svg"] = svg_doc(
         W_TOTAL, H_TOTAL,
         symbol_body(COLORS["primary"]) +
         f'<path fill-rule="evenodd" d="{wordmark_path(SYMBOL_W + H_GAP, H_BASELINE)}" fill="{COLORS["ink"]}"/>')
-    out["master/matchcore-stacked-master.svg"] = svg_doc(
+    out["master/matchcore-org-stacked-master.svg"] = svg_doc(
         STACK_W, STACK_H,
         symbol_body(COLORS["primary"], SYMBOL_X_STACK, 0) +
         f'<path fill-rule="evenodd" d="{wordmark_path(0, S_BASELINE)}" fill="{COLORS["ink"]}"/>')
     for variant in VARIANTS:
         sym_c, word_c = lockup_colors(variant)
-        out[f"svg/matchcore-symbol-{variant}.svg"] = svg_doc(
+        out[f"svg/matchcore-org-symbol-{variant}.svg"] = svg_doc(
             CANVAS, CANVAS, symbol_body(sym_c))
-        out[f"svg/matchcore-horizontal-{variant}.svg"] = svg_doc(
+        out[f"svg/matchcore-org-horizontal-{variant}.svg"] = svg_doc(
             W_TOTAL, H_TOTAL,
             symbol_body(sym_c) +
             f'<path fill-rule="evenodd" d="{wordmark_path(SYMBOL_W + H_GAP, H_BASELINE)}" fill="{word_c}"/>')
-        out[f"svg/matchcore-stacked-{variant}.svg"] = svg_doc(
+        out[f"svg/matchcore-org-stacked-{variant}.svg"] = svg_doc(
             STACK_W, STACK_H,
             symbol_body(sym_c, SYMBOL_X_STACK, 0) +
             f'<path fill-rule="evenodd" d="{wordmark_path(0, S_BASELINE)}" fill="{word_c}"/>')
@@ -327,6 +327,17 @@ def pixel_svg(size, color):
     body.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="{color}"/>')
     return svg_doc(size, size, "".join(body))
 
+
+def pixel_png(size, color, out):
+    """Hard-edged 1:1 pixel export (no resampling)."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    spec = PIXEL[size]
+    for x0, y0, x1, y1 in spec["bars"] + spec["arms"] + [spec["core"]]:
+        d.rectangle([x0, y0, x1 - 1, y1 - 1], fill=color)
+    im.save(out)
+
 # --------------------------------------------------------------- rendering
 
 def run(cmd):
@@ -342,31 +353,28 @@ def make_pngs():
     made = {}
     for variant in VARIANTS:
         for size in (16, 24, 32, 48, 64, 128, 256, 512, 1024):
-            path = f"png/matchcore-symbol-{variant}-{size}.png"
+            path = f"png/matchcore-org-symbol-{variant}-{size}.png"
             if size in PIXEL:
                 color = {"primary-color": COLORS["primary"],
                          "mono-black": COLORS["ink"],
                          "reverse-white": COLORS["paper"]}[variant]
-                px = os.path.join(TMP, f"px-{variant}-{size}.svg")
-                with open(px, "w") as f:
-                    f.write(pixel_svg(size, color))
-                render(px, os.path.join(BRAND, path), size, size)
+                pixel_png(size, color, os.path.join(BRAND, path))
             else:
-                render(os.path.join(BRAND, f"svg/matchcore-symbol-{variant}.svg"),
+                render(os.path.join(BRAND, f"svg/matchcore-org-symbol-{variant}.svg"),
                        os.path.join(BRAND, path), size, size)
             made[path] = (size, size)
     for variant in VARIANTS:
         for width in (96, 160, 320, 640, 1280):
             height = round(width * H_TOTAL / W_TOTAL)
-            path = f"png/matchcore-horizontal-{variant}-{width}.png"
-            render(os.path.join(BRAND, f"svg/matchcore-horizontal-{variant}.svg"),
+            path = f"png/matchcore-org-horizontal-{variant}-{width}.png"
+            render(os.path.join(BRAND, f"svg/matchcore-org-horizontal-{variant}.svg"),
                    os.path.join(BRAND, path), width, height)
             made[path] = (width, height)
     for variant in VARIANTS:
         for width in (64, 96, 192, 384, 768):
             height = round(width * STACK_H / STACK_W)
-            path = f"png/matchcore-stacked-{variant}-{width}.png"
-            render(os.path.join(BRAND, f"svg/matchcore-stacked-{variant}.svg"),
+            path = f"png/matchcore-org-stacked-{variant}-{width}.png"
+            render(os.path.join(BRAND, f"svg/matchcore-org-stacked-{variant}.svg"),
                    os.path.join(BRAND, path), width, height)
             made[path] = (width, height)
     return made
@@ -402,11 +410,8 @@ def make_favicons():
 
     white_px = {}
     for size in (16, 32):
-        p = os.path.join(TMP, f"white-px-{size}.svg")
-        with open(p, "w") as f:
-            f.write(pixel_svg(size, COLORS["paper"]))
         out = os.path.join(TMP, f"white-px-{size}.png")
-        render(p, out, size, size)
+        pixel_png(size, COLORS["paper"], out)
         white_px[size] = out
 
     tile(16, white_px[16], 0.0, 0.12, os.path.join(TMP, "fav16.png"))
@@ -419,9 +424,9 @@ def make_favicons():
     bg.save(os.path.join(TMP, "fav48.png"))
     run(["magick", os.path.join(TMP, "fav16.png"), os.path.join(TMP, "fav32.png"),
          os.path.join(TMP, "fav48.png"), os.path.join(BRAND, "favicon/favicon.ico")])
-    tile(180, sources[180], 0.0, 0.0, os.path.join(BRAND, "favicon/matchcore-appicon-180.png"))
-    tile(192, sources[173], 0.05, 0.0, os.path.join(BRAND, "favicon/matchcore-maskable-192.png"))
-    tile(512, sources[460], 0.05, 0.0, os.path.join(BRAND, "favicon/matchcore-maskable-512.png"))
+    tile(180, sources[180], 0.0, 0.0, os.path.join(BRAND, "favicon/matchcore-org-appicon-180.png"))
+    tile(192, sources[173], 0.05, 0.0, os.path.join(BRAND, "favicon/matchcore-org-maskable-192.png"))
+    tile(512, sources[460], 0.05, 0.0, os.path.join(BRAND, "favicon/matchcore-org-maskable-512.png"))
 
 # --------------------------------------------------------------- print
 
@@ -559,22 +564,29 @@ def write_eps(path, w_u, h_u, sym_color, word_color, word_d=None):
         f.write("\n".join(lines) + "\n")
 
 
+def print_colors(variant):
+    """Digital mono uses ink; print mono must be pure black K=100 (spec 9.5.2)."""
+    if variant == "mono-black":
+        return "#000000", "#000000"
+    return lockup_colors(variant)
+
+
 def make_print():
     for variant in VARIANTS:
-        sym_c, word_c = lockup_colors(variant)
-        write_pdf(os.path.join(BRAND, f"print/matchcore-symbol-{variant}.pdf"),
+        sym_c, word_c = print_colors(variant)
+        write_pdf(os.path.join(BRAND, f"print/matchcore-org-symbol-{variant}.pdf"),
                   CANVAS, CANVAS, sym_c, word_c)
-        write_pdf(os.path.join(BRAND, f"print/matchcore-horizontal-{variant}.pdf"),
+        write_pdf(os.path.join(BRAND, f"print/matchcore-org-horizontal-{variant}.pdf"),
                   W_TOTAL, H_TOTAL, sym_c, word_c,
                   wordmark_path(SYMBOL_W + H_GAP, H_BASELINE))
-        write_pdf(os.path.join(BRAND, f"print/matchcore-stacked-{variant}.pdf"),
+        write_pdf(os.path.join(BRAND, f"print/matchcore-org-stacked-{variant}.pdf"),
                   STACK_W, STACK_H, sym_c, word_c,
                   wordmark_path(0, S_BASELINE))
     for variant in ("primary-color", "mono-black"):
-        sym_c, word_c = lockup_colors(variant)
-        write_eps(os.path.join(BRAND, f"print/matchcore-symbol-{variant}.eps"),
+        sym_c, word_c = print_colors(variant)
+        write_eps(os.path.join(BRAND, f"print/matchcore-org-symbol-{variant}.eps"),
                   CANVAS, CANVAS, sym_c, word_c)
-        write_eps(os.path.join(BRAND, f"print/matchcore-horizontal-{variant}.eps"),
+        write_eps(os.path.join(BRAND, f"print/matchcore-org-horizontal-{variant}.eps"),
                   W_TOTAL, H_TOTAL, sym_c, word_c,
                   wordmark_path(SYMBOL_W + H_GAP, H_BASELINE))
 
@@ -602,29 +614,29 @@ def build_manifest(png_meta):
         files.append(entry)
 
     for lock in ("symbol", "horizontal", "stacked"):
-        add(f"master/matchcore-{lock}-master.svg", "svg", lock, "master")
+        add(f"master/matchcore-org-{lock}-master.svg", "svg", lock, "master")
     for variant in VARIANTS:
         for lock in ("symbol", "horizontal", "stacked"):
-            add(f"svg/matchcore-{lock}-{variant}.svg", "svg", lock, variant)
+            add(f"svg/matchcore-org-{lock}-{variant}.svg", "svg", lock, variant)
     for rel in png_meta:
         variant = next((v for v in VARIANTS if v in rel), None)
         lock = next((l for l in ("horizontal", "stacked", "symbol") if l in rel), None)
         size = int(os.path.splitext(rel)[0].split("-")[-1])
         add(rel, "png", lock, variant, size)
-    for rel in ("favicon/favicon.ico", "favicon/matchcore-appicon-180.png",
-                "favicon/matchcore-maskable-192.png", "favicon/matchcore-maskable-512.png"):
+    for rel in ("favicon/favicon.ico", "favicon/matchcore-org-appicon-180.png",
+                "favicon/matchcore-org-maskable-192.png", "favicon/matchcore-org-maskable-512.png"):
         add(rel, os.path.splitext(rel)[1].lstrip("."))
     for variant in VARIANTS:
         for lock in ("symbol", "horizontal", "stacked"):
-            add(f"print/matchcore-{lock}-{variant}.pdf", "pdf", lock, variant)
+            add(f"print/matchcore-org-{lock}-{variant}.pdf", "pdf", lock, variant)
     for variant in ("primary-color", "mono-black"):
         for lock in ("symbol", "horizontal"):
-            add(f"print/matchcore-{lock}-{variant}.eps", "eps", lock, variant)
+            add(f"print/matchcore-org-{lock}-{variant}.eps", "eps", lock, variant)
 
     cmyk = {k: [round(v * 100, 1) for v in rgb_to_cmyk(c)]
             for k, c in COLORS.items()}
     manifest = {
-        "id": "matchcore",
+        "id": "matchcore-org",
         "name": "MatchCore",
         "nameLength": 9,
         "version": "1.0.0",
@@ -647,7 +659,20 @@ def build_manifest(png_meta):
                    "paper": COLORS["paper"], "accent": None},
         "colorPrint": {"primaryCmyk": cmyk["primary"], "inkCmyk": cmyk["ink"],
                        "paperCmyk": cmyk["paper"],
-                       "pantone": "not specified; CMYK only"},
+                       "monoBlackPrint": {"hex": "#000000", "cmyk": [0, 0, 0, 100],
+                                          "note": "pure K=100 single-colour print; digital mono stays ink"},
+                       "pantone": "not used in 1.0.0; spot edition requires brand owner Pantone selection"},
+        "usageRestrictions": {
+            "primaryColor": ["MUST NOT be placed on 50% grey #808080 (contrast 1.59:1)"],
+            "monoBlackPrint": ["print mono-black is pure black K=100; digital mono-black is ink #121826"],
+            "appiconAndMaskable": ["opaque background by platform requirement (spec 9.4.4/9.4.5); not transparent PNG"],
+        },
+        "brandArchitecture": {
+            "role": "mother brand / org identity",
+            "child": "MatchCore Arena",
+            "wordmarkScope": "MatchCore",
+            "note": "Arena carries the ARENA wordmark; side by side the two read as MatchCore Arena.",
+        },
         "variants": VARIANTS,
         "files": files,
         "deprecated": False,
@@ -657,7 +682,7 @@ def build_manifest(png_meta):
         "approvals": [{"date": "2026-12-02", "role": "design",
                        "result": "self-checked against LOGO-SPEC-20261202; pending owner sign-off"}],
     }
-    with open(os.path.join(BRAND, "matchcore-manifest.json"), "w") as f:
+    with open(os.path.join(BRAND, "matchcore-org-manifest.json"), "w") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
@@ -668,7 +693,7 @@ def main():
     global TMP
     for sub in ("master", "svg", "png", "favicon", "print", "scripts"):
         os.makedirs(os.path.join(BRAND, sub), exist_ok=True)
-    TMP = tempfile.mkdtemp(prefix="matchcore-logo-")
+    TMP = tempfile.mkdtemp(prefix="matchcore-org-logo-")
     try:
         for rel, content in make_svgs().items():
             with open(os.path.join(BRAND, rel), "w") as f:

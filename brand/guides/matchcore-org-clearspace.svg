@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400" role="img" aria-label="MatchCore org clear space guide: X equals C equals 300 units">
+  <title>MatchCore org clear space guide (X = C = 300U)</title>
+  <rect x="0" y="0" width="1400" height="1400" fill="#F5F7FA"/>
+  <rect x="0" y="0" width="1400" height="1400" fill="none" stroke="#B8C0CC" stroke-width="2" stroke-dasharray="12 12"/>
+  <rect x="20" y="20" width="1320" height="1300" fill="none" stroke="#4F46E5" stroke-width="3" stroke-dasharray="24 16"/>
+  <path d="M 320 360 C 320 337.91 337.91 320 360 320 L 480 320 C 502.09 320 520 337.91 520 360 L 520 360 C 520 382.09 502.09 400 480 400 L 400 400 L 400 920 L 480 920 C 502.09 920 520 937.91 520 960 L 520 960 C 520 982.09 502.09 1000 480 1000 L 360 1000 C 337.91 1000 320 982.09 320 960 Z" fill="#4F46E5"/><path d="M 1040 960 C 1040 982.09 1022.09 1000 1000 1000 L 880 1000 C 857.91 1000 840 982.09 840 960 L 840 960 C 840 937.91 857.91 920 880 920 L 960 920 L 960 400 L 880 400 C 857.91 400 840 382.09 840 360 L 840 360 C 840 337.91 857.91 320 880 320 L 1000 320 C 1022.09 320 1040 337.91 1040 360 Z" fill="#4F46E5"/><path d="M 580 600 C 580 577.91 597.91 560 620 560 L 740 560 C 762.09 560 780 577.91 780 600 L 780 720 C 780 742.09 762.09 760 740 760 L 620 760 C 597.91 760 580 742.09 580 720 Z" fill="#4F46E5"/>
+</svg>
