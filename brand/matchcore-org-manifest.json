@@ -1,0 +1,768 @@
+{
+  "id": "matchcore-org",
+  "name": "MatchCore",
+  "nameLength": 9,
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "canonicalPath": "matchcore/MatchCore-Portal/brand/",
+  "canvas": 1000,
+  "grid": 20,
+  "liveArea": 800,
+  "keyline": "square",
+  "stroke": 80,
+  "cornerRadius": 40,
+  "symbol": {
+    "height": 680,
+    "width": 720
+  },
+  "wordmark": {
+    "capHeight": 300,
+    "tracking": 0.0,
+    "outlined": true,
+    "font": "Noto Sans Condensed Black",
+    "fontLicense": "SIL Open Font License 1.1",
+    "customGlyphs": "O replaced by rounded-square ring (echoes the core)"
+  },
+  "ratio": {
+    "symbolToCap": 2.267,
+    "gap": 0.533
+  },
+  "clearSpace": {
+    "unit": "capHeight",
+    "value": 1.0,
+    "minPx": 4
+  },
+  "minSize": {
+    "horizontal": 160,
+    "horizontalSmall": 96,
+    "stacked": 64,
+    "symbol": 24,
+    "favicon": 16
+  },
+  "colors": {
+    "primary": "#4F46E5",
+    "ink": "#121826",
+    "paper": "#F5F7FA",
+    "accent": null
+  },
+  "colorPrint": {
+    "primaryCmyk": [
+      65.5,
+      69.4,
+      0.0,
+      10.2
+    ],
+    "inkCmyk": [
+      52.6,
+      36.8,
+      0.0,
+      85.1
+    ],
+    "paperCmyk": [
+      2.0,
+      1.2,
+      0.0,
+      2.0
+    ],
+    "monoBlackPrint": {
+      "hex": "#000000",
+      "cmyk": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "note": "pure K=100 single-colour print; digital mono stays ink"
+    },
+    "pantone": "not used in 1.0.0; spot edition requires brand owner Pantone selection"
+  },
+  "usageRestrictions": {
+    "primaryColor": [
+      "MUST NOT be placed on 50% grey #808080 (contrast 1.59:1)"
+    ],
+    "monoBlackPrint": [
+      "print mono-black is pure black K=100; digital mono-black is ink #121826"
+    ],
+    "appiconAndMaskable": [
+      "opaque background by platform requirement (spec 9.4.4/9.4.5); not transparent PNG"
+    ]
+  },
+  "brandArchitecture": {
+    "role": "mother brand / org identity",
+    "child": "MatchCore Arena",
+    "wordmarkScope": "MatchCore",
+    "note": "Arena carries the ARENA wordmark; side by side the two read as MatchCore Arena."
+  },
+  "variants": [
+    "primary-color",
+    "mono-black",
+    "reverse-white"
+  ],
+  "files": [
+    {
+      "path": "master/matchcore-org-symbol-master.svg",
+      "type": "svg",
+      "sha256": "8af09ea9bfd235f0e99118a01c788f2d9a02b1b47c3ec631a5b1fa0d9fab6b9d",
+      "lockup": "symbol",
+      "variant": "master"
+    },
+    {
+      "path": "master/matchcore-org-horizontal-master.svg",
+      "type": "svg",
+      "sha256": "071ff20e07ac015036251d590101ce4465967f481c88f22831085d3f6673a2a4",
+      "lockup": "horizontal",
+      "variant": "master"
+    },
+    {
+      "path": "master/matchcore-org-stacked-master.svg",
+      "type": "svg",
+      "sha256": "fe887145df54337b85a8a773d5aec5e6e70ac27be260038ef177434f76d5c3f7",
+      "lockup": "stacked",
+      "variant": "master"
+    },
+    {
+      "path": "svg/matchcore-org-symbol-primary-color.svg",
+      "type": "svg",
+      "sha256": "8af09ea9bfd235f0e99118a01c788f2d9a02b1b47c3ec631a5b1fa0d9fab6b9d",
+      "lockup": "symbol",
+      "variant": "primary-color"
+    },
+    {
+      "path": "svg/matchcore-org-horizontal-primary-color.svg",
+      "type": "svg",
+      "sha256": "071ff20e07ac015036251d590101ce4465967f481c88f22831085d3f6673a2a4",
+      "lockup": "horizontal",
+      "variant": "primary-color"
+    },
+    {
+      "path": "svg/matchcore-org-stacked-primary-color.svg",
+      "type": "svg",
+      "sha256": "fe887145df54337b85a8a773d5aec5e6e70ac27be260038ef177434f76d5c3f7",
+      "lockup": "stacked",
+      "variant": "primary-color"
+    },
+    {
+      "path": "svg/matchcore-org-symbol-mono-black.svg",
+      "type": "svg",
+      "sha256": "9e8181341f488fdc905f2adbdf9dc92ca567d53edeefbd3ab0644b8f01af1ffc",
+      "lockup": "symbol",
+      "variant": "mono-black"
+    },
+    {
+      "path": "svg/matchcore-org-horizontal-mono-black.svg",
+      "type": "svg",
+      "sha256": "dd6a8e0787a1b45137a69c81023ea5cdb2736b919caa9c9a9a70134a52a0ea67",
+      "lockup": "horizontal",
+      "variant": "mono-black"
+    },
+    {
+      "path": "svg/matchcore-org-stacked-mono-black.svg",
+      "type": "svg",
+      "sha256": "63de3667f4ae535f9ee848ad0ba09df7456659d9e3d5fe0615b5fced344da4d7",
+      "lockup": "stacked",
+      "variant": "mono-black"
+    },
+    {
+      "path": "svg/matchcore-org-symbol-reverse-white.svg",
+      "type": "svg",
+      "sha256": "f09eb077c1d647883d21596a60e368942576723e2b6f181ec78d7fca4f4c003f",
+      "lockup": "symbol",
+      "variant": "reverse-white"
+    },
+    {
+      "path": "svg/matchcore-org-horizontal-reverse-white.svg",
+      "type": "svg",
+      "sha256": "71506d9462033c18514d9690db5a1fb238ef74d5f9fac87e42a2a5eac61f75e6",
+      "lockup": "horizontal",
+      "variant": "reverse-white"
+    },
+    {
+      "path": "svg/matchcore-org-stacked-reverse-white.svg",
+      "type": "svg",
+      "sha256": "7d04fda89cb17113770f0ef76ccbc859995ea77233cbe61dc0a2c397b0115a94",
+      "lockup": "stacked",
+      "variant": "reverse-white"
+    },
+    {
+      "path": "png/matchcore-org-symbol-primary-color-16.png",
+      "type": "png",
+      "sha256": "e1414f3ccc46e935faf198fb8a227c6722fc4494ea0f716fee70763bf4aac20f",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 16
+    },
+    {
+      "path": "png/matchcore-org-symbol-primary-color-24.png",
+      "type": "png",
+      "sha256": "abc1bcdb84b1b480e963cb3c05d492bf9806aadc4908faeef0a66298691e1f36",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 24
+    },
+    {
+      "path": "png/matchcore-org-symbol-primary-color-32.png",
+      "type": "png",
+      "sha256": "275de2752133dacda74030b8a413125105ea71da8590cdd0edb7612cc5f3905d",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 32
+    },
+    {
+      "path": "png/matchcore-org-symbol-primary-color-48.png",
+      "type": "png",
+      "sha256": "e3f261d0f250063f426f0af924a57d93abff0886ccbecee19e8b91a2dc2bc5fc",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 48
+    },
+    {
+      "path": "png/matchcore-org-symbol-primary-color-64.png",
+      "type": "png",
+      "sha256": "b8d33cfc037abdbf8d910c0727ebbab74f675d4dfc00a426ca8f44a995d59d88",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 64
+    },
+    {
+      "path": "png/matchcore-org-symbol-primary-color-128.png",
+      "type": "png",
+      "sha256": "96070a98cb865ce5b9dffd20315d5e50654417de2bf34d516b0783ea56358900",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 128
+    },
+    {
+      "path": "png/matchcore-org-symbol-primary-color-256.png",
+      "type": "png",
+      "sha256": "9bcd3abcbd8e5ee187105a9a2945727a2f74b0389058a10452adff0e58a020f6",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 256
+    },
+    {
+      "path": "png/matchcore-org-symbol-primary-color-512.png",
+      "type": "png",
+      "sha256": "613701a65f42921706eeff7ae27a248a6521d583c68261ba68a1100babaeac1f",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 512
+    },
+    {
+      "path": "png/matchcore-org-symbol-primary-color-1024.png",
+      "type": "png",
+      "sha256": "f350965846dc7de39c888aad02125ed571ab8233e99f1eb0e95001332381cc2f",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 1024
+    },
+    {
+      "path": "png/matchcore-org-symbol-mono-black-16.png",
+      "type": "png",
+      "sha256": "1ae33450139bca6936bf6e401cec9f49b5313d3916396dfcc5415f0cb7d363af",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 16
+    },
+    {
+      "path": "png/matchcore-org-symbol-mono-black-24.png",
+      "type": "png",
+      "sha256": "beb82d311aa29b5357968c3efc6b1548bb0bbbd3ee6b0c5da5db3cb671778fb0",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 24
+    },
+    {
+      "path": "png/matchcore-org-symbol-mono-black-32.png",
+      "type": "png",
+      "sha256": "eb2ae8c15ac35648d08a5e7716552412c98964011ca3eabaeb4355d8b70533bf",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 32
+    },
+    {
+      "path": "png/matchcore-org-symbol-mono-black-48.png",
+      "type": "png",
+      "sha256": "24acfc437178ebf1dfe421a016be24a867d0bd44f135ec582013dd0cbabc35db",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 48
+    },
+    {
+      "path": "png/matchcore-org-symbol-mono-black-64.png",
+      "type": "png",
+      "sha256": "fb6b99777d2ad0bfea23c63633a07ca6283c67b495ec0aeda8a156a47520337c",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 64
+    },
+    {
+      "path": "png/matchcore-org-symbol-mono-black-128.png",
+      "type": "png",
+      "sha256": "93b80a65a968b4cdf65c33ad93c8056ab0fa90a6a3966ba591cb0ba45ee835b5",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 128
+    },
+    {
+      "path": "png/matchcore-org-symbol-mono-black-256.png",
+      "type": "png",
+      "sha256": "4ca185d99122ccc2cb0f47325696a508e31f601e50e73ee030291762de06b201",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 256
+    },
+    {
+      "path": "png/matchcore-org-symbol-mono-black-512.png",
+      "type": "png",
+      "sha256": "47177b3269c72f95273a15aefd5dd235f1da19aab6bb375d0b5d063d0c5843f7",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 512
+    },
+    {
+      "path": "png/matchcore-org-symbol-mono-black-1024.png",
+      "type": "png",
+      "sha256": "07afa62d674b86eda883d8b433ae164cd41c32d899222ab2b3ed11a2bf1f9492",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 1024
+    },
+    {
+      "path": "png/matchcore-org-symbol-reverse-white-16.png",
+      "type": "png",
+      "sha256": "2c34c0db6937f113cc9641701a9f6ccb9340ecdae71848b400978d182add72c6",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 16
+    },
+    {
+      "path": "png/matchcore-org-symbol-reverse-white-24.png",
+      "type": "png",
+      "sha256": "528d05806f70fa91e26cadd3d64d43dea47c8556cb3e018fc5bb49c1d86ec7f6",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 24
+    },
+    {
+      "path": "png/matchcore-org-symbol-reverse-white-32.png",
+      "type": "png",
+      "sha256": "e52bb8be899703089b6876a44ac7f974bf23788a8487a7ad0b64bf2167e889df",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 32
+    },
+    {
+      "path": "png/matchcore-org-symbol-reverse-white-48.png",
+      "type": "png",
+      "sha256": "69035fd58a97afa3566dc8e011c608f071ba6bd08b42f442aa033d298df24dbd",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 48
+    },
+    {
+      "path": "png/matchcore-org-symbol-reverse-white-64.png",
+      "type": "png",
+      "sha256": "785038f47810b22687857c322bccae015d1b99a8e66ad8691b7958f523569131",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 64
+    },
+    {
+      "path": "png/matchcore-org-symbol-reverse-white-128.png",
+      "type": "png",
+      "sha256": "379880b72e6bfa78f282089be2f187a1e4f75e8b28af64bd25f2b7cc5547b672",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 128
+    },
+    {
+      "path": "png/matchcore-org-symbol-reverse-white-256.png",
+      "type": "png",
+      "sha256": "888ede037b292b5f3628a15b4e000ac8aa34b0e25960f8b888728aa201d67b00",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 256
+    },
+    {
+      "path": "png/matchcore-org-symbol-reverse-white-512.png",
+      "type": "png",
+      "sha256": "8d7c5ced7dc76f7d04f916cb8895ef3306d420e06acd180fa64d5d7036d8b661",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 512
+    },
+    {
+      "path": "png/matchcore-org-symbol-reverse-white-1024.png",
+      "type": "png",
+      "sha256": "edf61013c08ea5c32d0ddf7c4b8d01ce3a2b1fa46f78d9571d7e213a523aeaa0",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 1024
+    },
+    {
+      "path": "png/matchcore-org-horizontal-primary-color-96.png",
+      "type": "png",
+      "sha256": "7ad4cdf9b68348b60f05ba6d460a0274722bc6eb0c45457723125973543e106d",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "size": 96
+    },
+    {
+      "path": "png/matchcore-org-horizontal-primary-color-160.png",
+      "type": "png",
+      "sha256": "2551af5e3c2bbd2b367905ec40389f4d8f000093bb6d9698688590f709b7e7f3",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "size": 160
+    },
+    {
+      "path": "png/matchcore-org-horizontal-primary-color-320.png",
+      "type": "png",
+      "sha256": "66f2d9c69af0bba3af402474877f9a2b8649c2bedda59272fb356a9c2fa28016",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "size": 320
+    },
+    {
+      "path": "png/matchcore-org-horizontal-primary-color-640.png",
+      "type": "png",
+      "sha256": "7ef932f372e12bc45d7e904a2fa8a560afd4660e8ff2e762e7b87df0c22dd997",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "size": 640
+    },
+    {
+      "path": "png/matchcore-org-horizontal-primary-color-1280.png",
+      "type": "png",
+      "sha256": "079ba438ee5e0066c030b76c8c4281ad013d0a9ac7ba0b91ff0a59c0fa69a650",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "size": 1280
+    },
+    {
+      "path": "png/matchcore-org-horizontal-mono-black-96.png",
+      "type": "png",
+      "sha256": "7e6b9e9a5bc41d56f6c215611baaeab677896382fabd7ce3de3325071c11f397",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "size": 96
+    },
+    {
+      "path": "png/matchcore-org-horizontal-mono-black-160.png",
+      "type": "png",
+      "sha256": "30412453670e485a2d9c754c19816c9c7a02e58e53a84b4c43e04da02695e628",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "size": 160
+    },
+    {
+      "path": "png/matchcore-org-horizontal-mono-black-320.png",
+      "type": "png",
+      "sha256": "76cd39716d9184832cb44475688e71a32d2e10e21b78fe2b35eeb9dbcd17546a",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "size": 320
+    },
+    {
+      "path": "png/matchcore-org-horizontal-mono-black-640.png",
+      "type": "png",
+      "sha256": "17fa30d29cb6fe66cfdaf39168a14de377e63b0fb4afb4a1a60349c76c1bbe08",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "size": 640
+    },
+    {
+      "path": "png/matchcore-org-horizontal-mono-black-1280.png",
+      "type": "png",
+      "sha256": "bce47c6cac59a3d3213bbc9e2c4082b30378f26e6e168fdb037f846294beac31",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "size": 1280
+    },
+    {
+      "path": "png/matchcore-org-horizontal-reverse-white-96.png",
+      "type": "png",
+      "sha256": "c40e4f9cf1e13fa4e0c99eb376b82562510fd038b690b6240027035cfdd05375",
+      "lockup": "horizontal",
+      "variant": "reverse-white",
+      "size": 96
+    },
+    {
+      "path": "png/matchcore-org-horizontal-reverse-white-160.png",
+      "type": "png",
+      "sha256": "3336d1e1f6fda3620e60fd4087a291282c9f26fa9c3457b4aedd725a3dda4c1b",
+      "lockup": "horizontal",
+      "variant": "reverse-white",
+      "size": 160
+    },
+    {
+      "path": "png/matchcore-org-horizontal-reverse-white-320.png",
+      "type": "png",
+      "sha256": "a2a848aae0da08bb30b5c3a471b7c8e660743cb4a12d99f7a5badc402b0905d8",
+      "lockup": "horizontal",
+      "variant": "reverse-white",
+      "size": 320
+    },
+    {
+      "path": "png/matchcore-org-horizontal-reverse-white-640.png",
+      "type": "png",
+      "sha256": "c89dffe3e76df94f0eb24fc5e11350c849aea87906ecc98ff5826331c51ad63b",
+      "lockup": "horizontal",
+      "variant": "reverse-white",
+      "size": 640
+    },
+    {
+      "path": "png/matchcore-org-horizontal-reverse-white-1280.png",
+      "type": "png",
+      "sha256": "7232f9cced63b1b8bead317cbd0fe28caaf092d41931cb6a6a13be1aec373263",
+      "lockup": "horizontal",
+      "variant": "reverse-white",
+      "size": 1280
+    },
+    {
+      "path": "png/matchcore-org-stacked-primary-color-64.png",
+      "type": "png",
+      "sha256": "a1e41679a6ed24f3ab7719e547ec6839f4cec870cf1a2339b2a3c15187a90317",
+      "lockup": "stacked",
+      "variant": "primary-color",
+      "size": 64
+    },
+    {
+      "path": "png/matchcore-org-stacked-primary-color-96.png",
+      "type": "png",
+      "sha256": "e2732af88e15a69e995512250c23d3cc9b5b7f0a06c783244bcd42916e517dae",
+      "lockup": "stacked",
+      "variant": "primary-color",
+      "size": 96
+    },
+    {
+      "path": "png/matchcore-org-stacked-primary-color-192.png",
+      "type": "png",
+      "sha256": "fb25c58988f70ef561f35e659694c935e0459e7bdc4f1f6dc0c2a8b30de72559",
+      "lockup": "stacked",
+      "variant": "primary-color",
+      "size": 192
+    },
+    {
+      "path": "png/matchcore-org-stacked-primary-color-384.png",
+      "type": "png",
+      "sha256": "b99c01943e17c0d9f6607af5920819544ae836e9c7e10c36c6a56552f7836bc1",
+      "lockup": "stacked",
+      "variant": "primary-color",
+      "size": 384
+    },
+    {
+      "path": "png/matchcore-org-stacked-primary-color-768.png",
+      "type": "png",
+      "sha256": "ec0a2244f1d82c76b0fb9f88ad7d1cb7eb4f467af826880acb54971ab3bd1a2f",
+      "lockup": "stacked",
+      "variant": "primary-color",
+      "size": 768
+    },
+    {
+      "path": "png/matchcore-org-stacked-mono-black-64.png",
+      "type": "png",
+      "sha256": "63d572ac2a4d6c22990b2ad95c2d96e41ff0e71307a1e543c775622a28a2c5ab",
+      "lockup": "stacked",
+      "variant": "mono-black",
+      "size": 64
+    },
+    {
+      "path": "png/matchcore-org-stacked-mono-black-96.png",
+      "type": "png",
+      "sha256": "84cb8be3cf5fef633668ec5a981022543110fb996071811587e9c32692f5595c",
+      "lockup": "stacked",
+      "variant": "mono-black",
+      "size": 96
+    },
+    {
+      "path": "png/matchcore-org-stacked-mono-black-192.png",
+      "type": "png",
+      "sha256": "152eb9111d385679f58b23bef8a22193f4e6d1ce5d0dbea75e69dbc5edf4fa0f",
+      "lockup": "stacked",
+      "variant": "mono-black",
+      "size": 192
+    },
+    {
+      "path": "png/matchcore-org-stacked-mono-black-384.png",
+      "type": "png",
+      "sha256": "ff2fde18b6be57c5abb1b67384a9caa1bee51205607a4d9567d68c16d68f547f",
+      "lockup": "stacked",
+      "variant": "mono-black",
+      "size": 384
+    },
+    {
+      "path": "png/matchcore-org-stacked-mono-black-768.png",
+      "type": "png",
+      "sha256": "df6d40e4f3583d7612b6020f434cd9fcfa2e9ff7e36378ee04f3f7075cd3f015",
+      "lockup": "stacked",
+      "variant": "mono-black",
+      "size": 768
+    },
+    {
+      "path": "png/matchcore-org-stacked-reverse-white-64.png",
+      "type": "png",
+      "sha256": "e385b6709503904053e7628f3c9bafa82e04cc89d2d83b1165f792f7f9776f88",
+      "lockup": "stacked",
+      "variant": "reverse-white",
+      "size": 64
+    },
+    {
+      "path": "png/matchcore-org-stacked-reverse-white-96.png",
+      "type": "png",
+      "sha256": "f8514c1f4846758925b2af552399d00d1a2dc95228ab0fbbe37277535fa7255b",
+      "lockup": "stacked",
+      "variant": "reverse-white",
+      "size": 96
+    },
+    {
+      "path": "png/matchcore-org-stacked-reverse-white-192.png",
+      "type": "png",
+      "sha256": "cd86c4b5dbf787055b35bbe993014b36934a9fbae3c15b28dad6d3911ad8b12b",
+      "lockup": "stacked",
+      "variant": "reverse-white",
+      "size": 192
+    },
+    {
+      "path": "png/matchcore-org-stacked-reverse-white-384.png",
+      "type": "png",
+      "sha256": "b20573f6edddaba094df54bda4f87368b17c3beae8c604a9ca080220f854a7c3",
+      "lockup": "stacked",
+      "variant": "reverse-white",
+      "size": 384
+    },
+    {
+      "path": "png/matchcore-org-stacked-reverse-white-768.png",
+      "type": "png",
+      "sha256": "809af413441298be301bd78a4b209023cde7743a709ffe9a61849ccd33bd40bb",
+      "lockup": "stacked",
+      "variant": "reverse-white",
+      "size": 768
+    },
+    {
+      "path": "favicon/favicon.ico",
+      "type": "ico",
+      "sha256": "03d95ea028f34b37b96828eaff27d260404186be230884d1aea2bdb3054b2e10"
+    },
+    {
+      "path": "favicon/matchcore-org-appicon-180.png",
+      "type": "png",
+      "sha256": "05dc21efa2eadb318c26eff63d28c30fed80d04d68acde85bb5fa2de678b93f6"
+    },
+    {
+      "path": "favicon/matchcore-org-maskable-192.png",
+      "type": "png",
+      "sha256": "8cc9460d4d97e68d7870f65a43f72d11ab520d777f2bd1b31bf25b9b3e4c6aac"
+    },
+    {
+      "path": "favicon/matchcore-org-maskable-512.png",
+      "type": "png",
+      "sha256": "f1eef223fd800d21b582e90c9bf97e9b556c6371add54b3c31504b665f1dd20c"
+    },
+    {
+      "path": "print/matchcore-org-symbol-primary-color.pdf",
+      "type": "pdf",
+      "sha256": "6a51738818378f066e572bfe9d0ee4e8c80498c9dd69136d45796b7f1772a943",
+      "lockup": "symbol",
+      "variant": "primary-color"
+    },
+    {
+      "path": "print/matchcore-org-horizontal-primary-color.pdf",
+      "type": "pdf",
+      "sha256": "4745efd384075198474b6d93e8c179a81bb79c2289e8f33e3257222715602b5d",
+      "lockup": "horizontal",
+      "variant": "primary-color"
+    },
+    {
+      "path": "print/matchcore-org-stacked-primary-color.pdf",
+      "type": "pdf",
+      "sha256": "ffc34154a1671e2f816698e566ecdde0d7b0af73a121605f199e5b8c6ccafe9f",
+      "lockup": "stacked",
+      "variant": "primary-color"
+    },
+    {
+      "path": "print/matchcore-org-symbol-mono-black.pdf",
+      "type": "pdf",
+      "sha256": "20100101c1366aa8ec8e3e2f116400fc939339ac0470bf61dc363a03cd954fcb",
+      "lockup": "symbol",
+      "variant": "mono-black"
+    },
+    {
+      "path": "print/matchcore-org-horizontal-mono-black.pdf",
+      "type": "pdf",
+      "sha256": "206f3ce2dba005186d25f9b9352d27db744d19fb654e16be62cac241d243f250",
+      "lockup": "horizontal",
+      "variant": "mono-black"
+    },
+    {
+      "path": "print/matchcore-org-stacked-mono-black.pdf",
+      "type": "pdf",
+      "sha256": "70f684c2ee1918f4e29a7363b85cae14e5f2f06de6f82de5a0faa318024fe689",
+      "lockup": "stacked",
+      "variant": "mono-black"
+    },
+    {
+      "path": "print/matchcore-org-symbol-reverse-white.pdf",
+      "type": "pdf",
+      "sha256": "1d61937b18323fc8ba87ab560827c52f1cdd568f71a0510c4e3cf1061698d542",
+      "lockup": "symbol",
+      "variant": "reverse-white"
+    },
+    {
+      "path": "print/matchcore-org-horizontal-reverse-white.pdf",
+      "type": "pdf",
+      "sha256": "3ec5c68313b9981bc3882fab3c02b5f2503d5eb58d1b104e1a8857978ec892ed",
+      "lockup": "horizontal",
+      "variant": "reverse-white"
+    },
+    {
+      "path": "print/matchcore-org-stacked-reverse-white.pdf",
+      "type": "pdf",
+      "sha256": "aad21c1c56165a41cc84cb67abfaaa390cefe3993179e9fe79aa11cce6180236",
+      "lockup": "stacked",
+      "variant": "reverse-white"
+    },
+    {
+      "path": "print/matchcore-org-symbol-primary-color.eps",
+      "type": "eps",
+      "sha256": "97ddc292860b68c0b7ec86d60a4c518008f7d390f25595e6b4d5577063988b68",
+      "lockup": "symbol",
+      "variant": "primary-color"
+    },
+    {
+      "path": "print/matchcore-org-horizontal-primary-color.eps",
+      "type": "eps",
+      "sha256": "3d6abb5c5c365349d3fdc56ac7f322b7528b26b702295f743735d4597f254f26",
+      "lockup": "horizontal",
+      "variant": "primary-color"
+    },
+    {
+      "path": "print/matchcore-org-symbol-mono-black.eps",
+      "type": "eps",
+      "sha256": "4e2eaa0fd5f9e1590f2d64b37e5f57f886271c802189e7bf4bf1b3aef6781e6a",
+      "lockup": "symbol",
+      "variant": "mono-black"
+    },
+    {
+      "path": "print/matchcore-org-horizontal-mono-black.eps",
+      "type": "eps",
+      "sha256": "4c0a4719332a16143530ead53da37d49ec98bc5ae44b8a2f4fc181336fa79636",
+      "lockup": "horizontal",
+      "variant": "mono-black"
+    }
+  ],
+  "deprecated": false,
+  "owners": {
+    "product": "MatchCore (to be assigned)",
+    "design": "design agent (pending brand owner confirmation)",
+    "brand": "to be assigned",
+    "legal": "to be assigned"
+  },
+  "approvals": [
+    {
+      "date": "2026-12-02",
+      "role": "design",
+      "result": "self-checked against LOGO-SPEC-20261202; pending owner sign-off"
+    }
+  ]
+}
