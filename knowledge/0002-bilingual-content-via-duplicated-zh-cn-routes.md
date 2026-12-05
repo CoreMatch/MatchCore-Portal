@@ -11,23 +11,23 @@ The portal addresses both Chinese- and English-speaking audiences.
   `prefixDefaultLocale: false` — English pages live at the root, Chinese pages under
   `/zh-cn/` (astro.config.mjs (field: defaultLocale)).
 - Each locale is a physical page file: src/pages/index.astro and
-  src/pages/zh-cn/index.astro, src/pages/hrpauth.astro and
-  src/pages/zh-cn/hrpauth.astro.
+  src/pages/zh-cn/index.astro, src/pages/armorial.astro and
+  src/pages/zh-cn/armorial.astro.
 - Translations live in JSON bundles: shared nav/footer strings in
   src/i18n/common.json, per-page copy in src/i18n/pages/home.json and
-  src/i18n/pages/hrpauth.json. Lookup order is page bundle in the current language,
+  src/i18n/pages/armorial.json. Lookup order is page bundle in the current language,
   then page bundle in the default language, then common strings
   (src/i18n/utils.ts::useTranslations).
 - Root pages embed an inline client script that redirects browsers whose language
   starts with "zh" to the /zh-cn/ path once per session (sessionStorage
   'hasRedirected' guard) (src/pages/index.astro (field: hasRedirected),
-  src/pages/hrpauth.astro (field: hasRedirected)).
+  src/pages/armorial.astro (field: hasRedirected)).
 
 ## Consequences
 - Every new page must be created twice (root + zh-cn); the two copies can drift, and
   only the English copies carry the redirect script
   (src/pages/zh-cn/index.astro (field: pageUi={home}) and
-  src/pages/zh-cn/hrpauth.astro (field: pageUi={hrpauth}) contain no script).
+  src/pages/zh-cn/armorial.astro (field: pageUi={armorial}) contain no script).
 - The redirect is client-side JavaScript: crawlers and no-JS users always land on the
   English page first; there is no hreflang/alternate metadata
   (src/layouts/Layout.astro (field: name="generator") emits only
@@ -43,11 +43,11 @@ The portal addresses both Chinese- and English-speaking audiences.
 ## Evidence
 - astro.config.mjs (field: defaultLocale)
 - src/pages/index.astro (field: hasRedirected);
-  src/pages/hrpauth.astro (field: hasRedirected) (browser-language redirect scripts)
+  src/pages/armorial.astro (field: hasRedirected) (browser-language redirect scripts)
 - src/pages/zh-cn/index.astro (field: pageUi={home});
-  src/pages/zh-cn/hrpauth.astro (field: pageUi={hrpauth}) (zh-cn pages
+  src/pages/zh-cn/armorial.astro (field: pageUi={armorial}) (zh-cn pages
   without redirect script)
 - src/i18n/utils.ts::getLangFromUrl, src/i18n/utils.ts::useTranslations,
   src/i18n/utils.ts::useTranslatedPath; src/i18n/ui.ts::defaultLang
 - src/i18n/common.json (field: nav.home); src/i18n/pages/home.json;
-  src/i18n/pages/hrpauth.json
+  src/i18n/pages/armorial.json

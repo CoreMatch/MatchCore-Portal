@@ -44,7 +44,7 @@ The site publishes exactly two pages, each with a zh-cn mirror:
 - `/hrpauth` — the HRPAuth service landing: one account for the ecosystem,
   registration/login, TOTP and WebAuthn two-factor, account management, OAuth2
   for connected services, AGPL-3.0 open source
-  (src/pages/hrpauth.astro::features, src/i18n/pages/hrpauth.json). The
+  (src/pages/armorial.astro::features, src/i18n/pages/armorial.json). The
   positioning follows the HRPAuth README: general-purpose authentication core
   and OAuth2 authorization center; Yggdrasil and skin features live in dedicated
   sibling services, which the page states as current scope.
@@ -57,8 +57,8 @@ and its issue tracker, service status -> https://arena.mcnb.dev/api/status
 https://wiki.mcnb.dev/dev/matchcorearena-server#评分模型-加权-elo (probed 200).
 HRPAuth page: docs ->
 https://wiki.mcnb.dev/HRPAuth/, account portal ->
-https://auth.mcnb.dev/, source and community -> CoreMatch/HRPAuth and its issue
-tracker (src/site.ts::siteConfig, src/site.ts::siteConfigHrpauth). The HRPAuth
+https://auth.mcnb.dev/, source and community -> CoreMatch/Armorial-Core and its issue
+tracker (src/site.ts::siteConfig, src/site.ts::siteConfigArmorial). The HRPAuth
 docs link follows the wiki's current /<project>/ layout; the former
 /projects/hrpauth/ path answers 404 after the wiki migration.
 The mcnb.dev domains are the code-authoritative values: SamuelWiki declares
@@ -112,7 +112,7 @@ src/layouts/Layout.astro (field: og:image)).
   src/components/HomePage.astro (modes, rankingPoints, steps, accountItems).
 
 ## Evidence
-- src/site.ts:1-20 fp=fee346a9
+- src/site.ts:1-20 fp=a5f55b1f
 - src/components/HomePage.astro::modes, src/components/HomePage.astro::rankingPoints,
   src/components/HomePage.astro::steps, src/components/HomePage.astro::accountItems,
   src/components/HomePage.astro (field: data-arena-status),
@@ -124,17 +124,17 @@ src/layouts/Layout.astro (field: og:image)).
   src/styles/global.css (field: data-arena-status);
   public/images (hero-wide-1x/2x, hero-portrait, mode-1v1-1x/2x,
   mode-2v2-1x/2x, rank-bg-1x/2x, og — WebP, watermarks cropped)
-- src/pages/hrpauth.astro:6 fp=83604345, src/pages/hrpauth.astro:27-29 fp=ed60bb0e,
-  src/pages/hrpauth.astro:48-53 fp=e4e5b29b;
+- src/pages/armorial.astro:6 fp=e53be5bc, src/pages/armorial.astro:27-29 fp=fedcc34e,
+  src/pages/armorial.astro:48-53 fp=4fa47bf6;
   src/i18n/pages/home.json (field: hero.cta),
   src/i18n/pages/home.json (field: start.s2.desc),
   src/i18n/pages/home.json (field: modes.m1.team),
   src/i18n/pages/home.json (field: ranking.how.desc),
   src/i18n/pages/home.json (field: rating.wiki),
   src/i18n/pages/home.json (field: eco.status.title);
-  src/i18n/pages/hrpauth.json (field: meta.title),
-  src/i18n/pages/hrpauth.json (field: features.item3.title),
-  src/i18n/pages/hrpauth.json (field: about.p2);
+  src/i18n/pages/armorial.json (field: meta.title),
+  src/i18n/pages/armorial.json (field: features.item3.title),
+  src/i18n/pages/armorial.json (field: about.p2);
   src/i18n/common.json (field: nav.demo),
   src/i18n/common.json (field: footer.rights) (footer "© 2026 MatchCore")
 - Cross-checked read-only references [xref]: MatchCoreArena-Server

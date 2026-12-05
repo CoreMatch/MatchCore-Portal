@@ -16,7 +16,7 @@ The division of labor, observed below and ratified by the author (2026-11-12):
 
 - MatchCore-Portal is product-facing: bilingual (en/zh-cn) landing pages for MatchCore
   Arena and HRPAuth that send visitors outward to wiki.mcnb.dev,
-  auth.mcnb.dev, and CoreMatch repositories (src/site.ts:1-19 fp=9a602ac6).
+  auth.mcnb.dev, and CoreMatch repositories (src/site.ts:1-19 fp=bcd3d3b9).
 - SamuelPortal is the author's personal portfolio at http://samuelcheston.com/
   (/home/lnb/SamuelPortal/astro.config.mjs (field: samuelcheston.com)): English-only,
   with a homepage, a /projects directory, and an /about page (SamuelPortal
@@ -51,7 +51,7 @@ product site wins and SamuelPortal's copy is synced to it.
   are answered by this split, and changing the split requires a new entry.
 
 ## Evidence
-- This repository: src/site.ts:1-19 fp=9a602ac6; URL scan of src/ shows only
+- This repository: src/site.ts:1-19 fp=bcd3d3b9; URL scan of src/ shows only
   wiki.mcnb.dev, auth.mcnb.dev, arena.mcnb.dev, and github.com/CoreMatch/*
 - SamuelPortal (read-only reference):
   /home/lnb/SamuelPortal/astro.config.mjs (field: samuelcheston.com) (site

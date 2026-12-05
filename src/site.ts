@@ -14,7 +14,7 @@ export const siteConfigArmorial = {
   name: 'Armorial',
   subtitle: 'The authentication core and account portal of the MatchCore ecosystem',
   docsUrl: 'https://wiki.mcnb.dev/deploy/armorial/',
-  repoUrl: 'https://github.com/CoreMatch/Armorial',
+  repoUrl: 'https://github.com/CoreMatch/Armorial-Core',
   demoUrl: 'https://auth.mcnb.dev/',
-  communityUrl: 'https://github.com/CoreMatch/Armorial/issues',
+  communityUrl: 'https://github.com/CoreMatch/Armorial-Core/issues',
 } as const;
