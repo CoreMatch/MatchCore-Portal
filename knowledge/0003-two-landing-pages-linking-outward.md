@@ -9,7 +9,7 @@ settle what content it publishes and where visitors go for docs, account access,
 source, and community.
 
 ## Decision
-The site publishes exactly two pages, each with a zh-cn mirror:
+The site publishes two product landings, each with a zh-cn mirror. The Armorial landing is served under `/armorial`; the older `/hrpauth` routes remain compatibility redirects.
 
 - `/` — the MatchCore Arena product landing, rebuilt to the information
   hierarchy of competitive matchmaking platforms: every section answers one
@@ -37,11 +37,10 @@ The site publishes exactly two pages, each with a zh-cn mirror:
   such data source exists. Every claim is backed by the MatchCoreArena code: only Bedwars is
   wired up end to end (MatchCoreArena-Server `match_type` is a free-form
   string with bedwars as the only integrated mode via BedwarsRel-MCA), the
-  rating engine is a server-side weighted Elo (MatchCoreArena-Server
-  knowledge/0001), and the client provides queue/career/rankings/friends
+  rating engine is a server-side weighted Elo ([MatchCoreArena Server rating decision](https://github.com/CoreMatch/MatchCoreArena-Server/blob/main/knowledge/0001-server-side-weighted-elo-rating.md)), and the client provides queue/career/rankings/friends
   (MatchCoreArena-Client README). No anti-cheat claims and no usage
   statistics are published, because neither exists in code.
-- `/hrpauth` — the HRPAuth service landing: one account for the ecosystem,
+- `/armorial` — the Armorial service landing: one account for the ecosystem,
   registration/login, TOTP and WebAuthn two-factor, account management, OAuth2
   for connected services, AGPL-3.0 open source
   (src/pages/armorial.astro::features, src/i18n/pages/armorial.json). The

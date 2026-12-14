@@ -26,6 +26,17 @@ This repository powers [mcnb.dev](https://mcnb.dev/), the bilingual home for Mat
 
 The portal pairs English and Chinese pages with original MatchCore artwork, responsive layouts, and a live Arena status check with a clearly labeled fallback. MatchCore client builds are distributed from source; no prebuilt installer is currently offered.
 
+## Build locally
+
+Use Node.js 22.12 or newer. Install the locked dependencies and build from the repository root.
+
+```bash
+npm ci
+npm run build
+```
+
+The build writes the static site and the post-build Arena status snapshot to `dist/`. Use `npm exec -- astro build` for a local static build without fetching the snapshot. The site builds English and Simplified Chinese routes. The workflow checks the build, while publication is managed separately.
+
 ## License
 
 [AGPL-3.0](LICENSE)
