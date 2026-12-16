@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations, translatePath } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
 import SiteHeader from './SiteHeader.astro';
 import { siteConfig } from '../site';
 
@@ -10,6 +10,7 @@ interface Props {
 const { pageUi } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang, pageUi);
+const translatePath = useTranslatedPath(lang);
 
 const usageUrl = `${siteConfig.repoUrl}/blob/main/USAGE.md`;
 
