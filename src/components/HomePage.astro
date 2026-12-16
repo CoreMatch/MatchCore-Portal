@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, translatePath } from '../i18n/utils';
 import SiteHeader from './SiteHeader.astro';
 import { siteConfig } from '../site';
 
@@ -259,7 +259,7 @@ const accountItems = [
           </div>
         ))}
       </div>
-      <div class="mt-10">
+      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
         <a
           href={siteConfig.demoUrl}
           target="_blank"
@@ -267,6 +267,9 @@ const accountItems = [
           class="hw-btn-primary inline-flex h-11 items-center whitespace-nowrap rounded-full px-5 text-base font-semibold"
         >
           {t('nav.openArmorial')}
+        </a>
+        <a href={translatePath('/armorial/')} class="hw-link text-sm font-medium">
+          {t('account.about')}
         </a>
       </div>
     </div>
