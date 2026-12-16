@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* WEB-FAMILY-SPEC shared web roles: generated @ha/ui web.css (v0.2.0, pinned
+   via file:./ha-ui). Scoped to [data-ha-web]; theme/product set on <body>. */
+@import "@ha/ui/web.css";
 
 /*
  * Arena design tokens, mirroring the ecosystem's shared design system
@@ -22,34 +25,6 @@
   --color-arena-gold: #ffd700;
   --color-arena-silver: #c0c0c0;
   --color-arena-bronze: #cd7f32;
-}
-
-/* WEB-FAMILY-SPEC shared web roles (light default). Local --hw-* values;
-   Phase 3 replaces these with the generated @ha/ui web.css. */
-:root {
-  --hw-canvas: #f8f7fb;
-  --hw-surface: #fffbfe;
-  --hw-raised: #ffffff;
-  --hw-text: #1d1b20;
-  --hw-text-secondary: #49454f;
-  --hw-edge: #cac4d0;
-  --hw-edge-strong: #746e80;
-  --hw-success: #236634;
-  --hw-warning: #8f4d00;
-  --hw-error: #b42336;
-  --hw-action: #4f46e5;
-  --hw-action-hover: #4338ca;
-  --hw-action-pressed: #3730a3;
-  --hw-action-label: #ffffff;
-  --hw-shadow-float: 0 1px 3px rgba(0, 0, 0, 0.12);
-  --hw-ease: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-[data-product='armorial'] {
-  --hw-action: #6750a4;
-  --hw-action-hover: #5b4495;
-  --hw-action-pressed: #4f378b;
-  --hw-action-label: #ffffff;
 }
 
 /* Arena dark scenes: local surface for game-specific sections (Modes/Ranking). */

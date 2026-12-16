@@ -28,7 +28,7 @@ const favicon = product === 'armorial' ? '/brand/armorial-favicon.ico' : '/favic
 		<meta name="twitter:card" content="summary_large_image" />
 		<title>{title}</title>
 	</head>
-	<body data-product={product} class="hw-light font-sans antialiased">
+	<body data-ha-web data-ha-theme="light" data-ha-product={product} class="hw-light font-sans antialiased">
 		<slot />
 	</body>
 </html>
