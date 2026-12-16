@@ -52,8 +52,8 @@
   --hw-action-label: #ffffff;
 }
 
-/* Arena dark scenes (home shell until Phase 2a; Modes/Ranking afterwards). */
-[data-surface='arena'] {
+/* Arena dark scenes: local surface for game-specific sections (Modes/Ranking). */
+.arena-surface {
   --hw-canvas: #0a0c10;
   --hw-surface: #10141a;
   --hw-raised: #171d26;
@@ -68,6 +68,8 @@
   --hw-action-hover: #ff667d;
   --hw-action-pressed: #ff8294;
   --hw-action-label: #0a0c10;
+  background-color: var(--hw-canvas);
+  color: var(--hw-text);
 }
 
 html {

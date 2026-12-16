@@ -6,10 +6,9 @@ interface Props {
 	title: string;
         description?: string;
 	product?: 'matchcore' | 'armorial';
-	surface?: 'arena' | 'light';
 }
 
-const { title, description = 'MatchCore portal', product = 'matchcore', surface = 'arena' } = Astro.props;
+const { title, description = 'MatchCore portal', product = 'matchcore' } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const favicon = product === 'armorial' ? '/brand/armorial-favicon.ico' : '/favicon.ico';
 ---
@@ -29,13 +28,7 @@ const favicon = product === 'armorial' ? '/brand/armorial-favicon.ico' : '/favic
 		<meta name="twitter:card" content="summary_large_image" />
 		<title>{title}</title>
 	</head>
-	<body
-		data-product={product}
-		data-surface={surface}
-		class={surface === 'light'
-			? 'hw-light font-sans antialiased'
-			: 'bg-arena-base text-arena-ink font-sans antialiased selection:bg-arena-accent/40 selection:text-white'}
-	>
+	<body data-product={product} class="hw-light font-sans antialiased">
 		<slot />
 	</body>
 </html>

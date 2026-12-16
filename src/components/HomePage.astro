@@ -70,71 +70,40 @@ const accountItems = [
 />
 
 <main>
-  <!-- Hero -->
-  <section class="relative overflow-hidden border-b border-arena-edge">
-    <picture>
-      <source media="(max-width: 767px)" srcset="/images/hero-portrait.webp" type="image/webp" />
+  <!-- Hero: copy left, full-contrast illustration right; stacks on mobile -->
+  <section class="px-5 pb-12 pt-14 md:pb-16 md:pt-20">
+    <div class="mx-auto grid max-w-[1280px] items-center gap-10 lg:grid-cols-2 lg:gap-12">
+      <div>
+        <h1 class="hw-display mb-6 text-4xl font-extrabold leading-[1.05] tracking-[-0.035em] md:text-[clamp(44px,7vw,76px)]">
+          {t('hero.title')}
+        </h1>
+        <p class="hw-muted mb-8 max-w-[640px] text-xl leading-8">{t('hero.subtitle')}</p>
+        <a
+          href="#start"
+          class="hw-btn-primary inline-flex h-11 items-center whitespace-nowrap rounded-full px-5 text-base font-semibold"
+        >
+          {t('hero.cta')}
+        </a>
+      </div>
       <img
         src="/images/hero-wide-1x.webp"
         srcset="/images/hero-wide-1x.webp 1446w, /images/hero-wide-2x.webp 2892w"
-        sizes="100vw"
+        sizes="(min-width: 1024px) 50vw, 100vw"
         width="2892"
         height="1240"
         loading="eager"
         fetchpriority="high"
         decoding="async"
         alt={t('img.hero.alt')}
-        class="absolute inset-0 h-full w-full object-cover"
+        class="w-full rounded-2xl border border-[var(--hw-edge)] object-cover"
       />
-    </picture>
-    <div class="absolute inset-0 bg-gradient-to-t from-arena-base via-arena-base/75 to-arena-base/40"></div>
-    <div class="container relative mx-auto px-4 py-24 md:py-32">
-      <div class="mx-auto max-w-4xl text-center">
-        <h1 class="mb-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-arena-ink md:text-7xl">
-          {t('hero.title')}
-        </h1>
-        <p class="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-arena-muted md:text-xl">
-          {t('hero.subtitle')}
-        </p>
-        <div class="flex flex-col items-center gap-6">
-          <a
-            href={siteConfig.demoUrl}
-            target="_blank"
-            rel="noreferrer"
-            class="w-full rounded-md bg-arena-accent px-10 py-4 text-base font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto"
-          >
-            {t('hero.cta')}
-          </a>
-          <span
-            data-arena-status
-            data-state="pending"
-            data-up={t('status.up')}
-            data-down={t('status.down')}
-            data-unknown={t('status.unknown')}
-            data-pending={t('status.pending')}
-            data-snapshot={t('status.snapshot')}
-            data-rel-now={t('status.rel.now')}
-            data-rel-min={t('status.rel.min')}
-            data-rel-hour={t('status.rel.hour')}
-            class="inline-flex items-center gap-2 rounded-md border border-arena-edge bg-arena-panel px-4 py-2 text-sm text-arena-muted"
-          >
-            <span data-dot class="h-2.5 w-2.5 rounded-full bg-arena-faint"></span>
-            <span data-label>{t('status.pending')}</span>
-          </span>
-          <noscript>
-            <a href={siteConfig.statusUrl} target="_blank" rel="noreferrer" class="text-sm text-arena-faint underline">
-              {t('status.noscript')}
-            </a>
-          </noscript>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Modes -->
-  <section id="modes" class="border-b border-arena-edge">
+  <!-- Modes: arena dark scene -->
+  <section id="modes" class="arena-surface border-b border-arena-edge">
     <div class="container mx-auto px-4 py-20">
-      <h2 class="mb-10 text-3xl font-bold text-arena-ink md:text-4xl">{t('modes.title')}</h2>
+      <h2 class="mb-10 text-xl font-semibold leading-7 text-arena-ink">{t('modes.title')}</h2>
       <div class="grid gap-6 lg:grid-cols-2">
         {modes.map((mode) => (
           <div class="group overflow-hidden rounded-lg border border-arena-edge bg-arena-panel transition-colors hover:border-arena-edge-strong">
@@ -152,18 +121,18 @@ const accountItems = [
               />
             </div>
             <div class="p-8">
-              <h3 class="mb-6 text-2xl font-bold text-arena-ink">{mode.title}</h3>
+              <h3 class="mb-6 text-base font-semibold leading-6 text-arena-ink">{mode.title}</h3>
               <dl class="space-y-4">
               <div>
-                <dt class="mb-1 text-xs font-semibold uppercase tracking-[0.15em] text-arena-faint">{t('modes.label.team')}</dt>
+                <dt class="mb-1 text-sm font-medium text-arena-muted">{t('modes.label.team')}</dt>
                 <dd class="leading-relaxed text-arena-muted">{mode.team}</dd>
               </div>
               <div>
-                <dt class="mb-1 text-xs font-semibold uppercase tracking-[0.15em] text-arena-faint">{t('modes.label.match')}</dt>
+                <dt class="mb-1 text-sm font-medium text-arena-muted">{t('modes.label.match')}</dt>
                 <dd class="leading-relaxed text-arena-muted">{mode.match}</dd>
               </div>
               <div>
-                <dt class="mb-1 text-xs font-semibold uppercase tracking-[0.15em] text-arena-faint">{t('modes.label.reward')}</dt>
+                <dt class="mb-1 text-sm font-medium text-arena-muted">{t('modes.label.reward')}</dt>
                 <dd class="font-medium text-arena-ink">{mode.reward}</dd>
               </div>
               </dl>
@@ -174,8 +143,8 @@ const accountItems = [
     </div>
   </section>
 
-  <!-- Ranking -->
-  <section id="ranking" class="relative overflow-hidden border-b border-arena-edge">
+  <!-- Ranking: arena dark scene -->
+  <section id="ranking" class="arena-surface relative overflow-hidden border-b border-arena-edge">
     <img
       src="/images/rank-bg-1x.webp"
       srcset="/images/rank-bg-1x.webp 1424w, /images/rank-bg-2x.webp 2848w"
@@ -191,14 +160,14 @@ const accountItems = [
     <div class="container relative mx-auto px-4 py-20">
       <div class="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <h2 class="mb-8 text-3xl font-bold text-arena-ink md:text-4xl">{t('ranking.title')}</h2>
+          <h2 class="mb-8 text-xl font-semibold leading-7 text-arena-ink">{t('ranking.title')}</h2>
           <p class="max-w-md leading-relaxed text-arena-muted">{t('ranking.lede')}</p>
         </div>
         <div class="space-y-8">
           {rankingPoints.map((point, i) => (
             <div class="rounded-lg border border-arena-edge bg-arena-base p-6">
-              <h3 class="mb-2 flex items-center gap-3 text-xl font-bold text-arena-ink">
-                <span class="font-mono text-base text-arena-accent">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mb-2 flex items-center gap-3 text-base font-semibold leading-6 text-arena-ink">
+                <span class="font-mono text-sm text-arena-accent">{String(i + 1).padStart(2, '0')}</span>
                 {point.title}
               </h3>
               <p class="leading-relaxed text-arena-muted">{point.desc}</p>
@@ -208,7 +177,7 @@ const accountItems = [
             href={siteConfig.ratingDocsUrl}
             target="_blank"
             rel="noreferrer"
-            class="inline-block font-semibold text-arena-accent transition-opacity hover:opacity-80"
+            class="hw-link inline-block font-semibold"
           >
             {t('rating.wiki')} →
           </a>
@@ -218,96 +187,119 @@ const accountItems = [
   </section>
 
   <!-- Get started -->
-  <section id="start" class="border-b border-arena-edge">
+  <section id="start" class="border-b border-[var(--hw-edge)]">
     <div class="container mx-auto px-4 py-20">
-      <h2 class="mb-10 text-3xl font-bold text-arena-ink md:text-4xl">{t('start.title')}</h2>
+      <div class="mb-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <h2 class="text-xl font-semibold leading-7">{t('start.title')}</h2>
+        <span
+          data-arena-status
+          data-state="pending"
+          data-up={t('status.up')}
+          data-down={t('status.down')}
+          data-unknown={t('status.unknown')}
+          data-pending={t('status.pending')}
+          data-snapshot={t('status.snapshot')}
+          data-rel-now={t('status.rel.now')}
+          data-rel-min={t('status.rel.min')}
+          data-rel-hour={t('status.rel.hour')}
+          class="hw-muted inline-flex items-center gap-2 rounded-full border border-[var(--hw-edge)] bg-[var(--hw-surface)] px-4 py-2 text-sm"
+        >
+          <span data-dot class="h-2.5 w-2.5 rounded-full bg-arena-faint"></span>
+          <span data-label>{t('status.pending')}</span>
+        </span>
+        <noscript>
+          <a href={siteConfig.statusUrl} target="_blank" rel="noreferrer" class="hw-link text-sm font-medium">
+            {t('status.noscript')}
+          </a>
+        </noscript>
+      </div>
       <div class="grid gap-6 md:grid-cols-3">
-        <div class="flex flex-col rounded-lg border border-arena-edge bg-arena-panel p-8">
-          <span class="mb-4 font-mono text-4xl font-bold text-arena-accent">1</span>
-          <h3 class="mb-2 text-xl font-bold text-arena-ink">{steps[0].title}</h3>
-          <p class="mb-6 flex-1 leading-relaxed text-arena-muted">{steps[0].desc}</p>
-          <a href={siteConfig.demoUrl} target="_blank" rel="noreferrer" class="font-semibold text-arena-accent transition-opacity hover:opacity-80">
+        <div class="hw-card flex flex-col p-8">
+          <span class="mb-4 font-mono text-4xl font-bold text-[var(--hw-action)]">1</span>
+          <h3 class="mb-2 text-base font-semibold leading-6">{steps[0].title}</h3>
+          <p class="hw-muted mb-6 flex-1 leading-relaxed">{steps[0].desc}</p>
+          <a href={siteConfig.demoUrl} target="_blank" rel="noreferrer" class="hw-link font-semibold">
             {t('start.s1.action')} →
           </a>
         </div>
-        <div class="flex flex-col rounded-lg border border-arena-edge bg-arena-panel p-8">
-          <span class="mb-4 font-mono text-4xl font-bold text-arena-accent">2</span>
-          <h3 class="mb-2 text-xl font-bold text-arena-ink">{steps[1].title}</h3>
-          <p class="mb-6 flex-1 leading-relaxed text-arena-muted">{steps[1].desc}</p>
+        <div class="hw-card flex flex-col p-8">
+          <span class="mb-4 font-mono text-4xl font-bold text-[var(--hw-action)]">2</span>
+          <h3 class="mb-2 text-base font-semibold leading-6">{steps[1].title}</h3>
+          <p class="hw-muted mb-6 flex-1 leading-relaxed">{steps[1].desc}</p>
           <div class="flex flex-wrap gap-x-5 gap-y-2">
-            <a href={siteConfig.repoUrl} target="_blank" rel="noreferrer" class="font-semibold text-arena-accent transition-opacity hover:opacity-80">
+            <a href={siteConfig.repoUrl} target="_blank" rel="noreferrer" class="hw-link font-semibold">
               {t('start.s2.action1')} →
             </a>
-            <a href={usageUrl} target="_blank" rel="noreferrer" class="font-semibold text-arena-accent transition-opacity hover:opacity-80">
+            <a href={usageUrl} target="_blank" rel="noreferrer" class="hw-link font-semibold">
               {t('start.s2.action2')} →
             </a>
           </div>
         </div>
-        <div class="flex flex-col rounded-lg border border-arena-edge bg-arena-panel p-8">
-          <span class="mb-4 font-mono text-4xl font-bold text-arena-accent">3</span>
-          <h3 class="mb-2 text-xl font-bold text-arena-ink">{steps[2].title}</h3>
-          <p class="leading-relaxed text-arena-muted">{steps[2].desc}</p>
+        <div class="hw-card flex flex-col p-8">
+          <span class="mb-4 font-mono text-4xl font-bold text-[var(--hw-action)]">3</span>
+          <h3 class="mb-2 text-base font-semibold leading-6">{steps[2].title}</h3>
+          <p class="hw-muted leading-relaxed">{steps[2].desc}</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Account & security -->
-  <section id="account" class="border-b border-arena-edge bg-arena-panel/40">
+  <section id="account" class="border-b border-[var(--hw-edge)] bg-[var(--hw-surface)]">
     <div class="container mx-auto px-4 py-20">
-      <div class="mx-auto mb-10 max-w-3xl text-center">
-        <h2 class="mb-3 text-3xl font-bold text-arena-ink md:text-4xl">{t('account.title')}</h2>
-        <p class="text-arena-muted">{t('account.desc')}</p>
+      <div class="mb-10 max-w-3xl">
+        <h2 class="mb-3 text-xl font-semibold leading-7">{t('account.title')}</h2>
+        <p class="hw-muted">{t('account.desc')}</p>
       </div>
-      <div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+      <div class="grid gap-6 md:grid-cols-3">
         {accountItems.map((item) => (
-          <div class="rounded-lg border border-arena-edge bg-arena-base p-8">
-            <h3 class="mb-3 text-xl font-bold text-arena-ink">{item.title}</h3>
-            <p class="leading-relaxed text-arena-muted">{item.desc}</p>
+          <div class="rounded-[20px] border border-[var(--hw-edge)] bg-[var(--hw-raised)] p-8">
+            <h3 class="mb-3 text-base font-semibold leading-6">{item.title}</h3>
+            <p class="hw-muted leading-relaxed">{item.desc}</p>
           </div>
         ))}
       </div>
-      <div class="mt-10 text-center">
+      <div class="mt-10">
         <a
           href={siteConfig.demoUrl}
           target="_blank"
           rel="noreferrer"
-          class="inline-block rounded-md bg-arena-accent px-8 py-4 text-base font-semibold text-white transition-opacity hover:opacity-90"
+          class="hw-btn-primary inline-flex h-11 items-center whitespace-nowrap rounded-full px-5 text-base font-semibold"
         >
-          {t('account.cta')}
+          {t('nav.openArmorial')}
         </a>
       </div>
     </div>
   </section>
 
   <!-- Ecosystem -->
-  <section id="ecosystem" class="border-b border-arena-edge">
+  <section id="ecosystem" class="border-b border-[var(--hw-edge)]">
     <div class="container mx-auto px-4 py-20">
-      <h2 class="mb-10 text-3xl font-bold text-arena-ink md:text-4xl">{t('eco.title')}</h2>
+      <h2 class="mb-10 text-xl font-semibold leading-7">{t('eco.title')}</h2>
       <div class="grid gap-6 md:grid-cols-3">
         <a
           href={siteConfig.docsUrl}
           target="_blank"
           rel="noreferrer"
-          class="group rounded-lg border border-arena-edge bg-arena-panel p-8 transition-colors hover:border-arena-edge-strong"
+          class="hw-card group block p-8 transition-colors hover:border-[var(--hw-edge-strong)]"
         >
-          <h3 class="mb-3 text-xl font-bold text-arena-ink">{t('eco.wiki.title')}</h3>
-          <p class="mb-6 leading-relaxed text-arena-muted">{t('eco.wiki.desc')}</p>
-          <span class="font-semibold text-arena-accent">{t('resources.action')} →</span>
+          <h3 class="mb-3 text-base font-semibold leading-6">{t('eco.wiki.title')}</h3>
+          <p class="hw-muted mb-6 leading-relaxed">{t('eco.wiki.desc')}</p>
+          <span class="hw-link font-semibold">{t('resources.action')} →</span>
         </a>
         <a
           href={siteConfig.repoUrl}
           target="_blank"
           rel="noreferrer"
-          class="group rounded-lg border border-arena-edge bg-arena-panel p-8 transition-colors hover:border-arena-edge-strong"
+          class="hw-card group block p-8 transition-colors hover:border-[var(--hw-edge-strong)]"
         >
-          <h3 class="mb-3 text-xl font-bold text-arena-ink">{t('eco.source.title')}</h3>
-          <p class="mb-6 leading-relaxed text-arena-muted">{t('eco.source.desc')}</p>
-          <span class="font-semibold text-arena-accent">{t('resources.action')} →</span>
+          <h3 class="mb-3 text-base font-semibold leading-6">{t('eco.source.title')}</h3>
+          <p class="hw-muted mb-6 leading-relaxed">{t('eco.source.desc')}</p>
+          <span class="hw-link font-semibold">{t('resources.action')} →</span>
         </a>
-        <div class="rounded-lg border border-arena-edge bg-arena-panel p-8">
-          <h3 class="mb-3 text-xl font-bold text-arena-ink">{t('eco.status.title')}</h3>
-          <p class="mb-6 leading-relaxed text-arena-muted">{t('eco.status.desc')}</p>
+        <div class="hw-card p-8">
+          <h3 class="mb-3 text-base font-semibold leading-6">{t('eco.status.title')}</h3>
+          <p class="hw-muted mb-6 leading-relaxed">{t('eco.status.desc')}</p>
           <span
             data-arena-status
             data-state="pending"
@@ -319,13 +311,13 @@ const accountItems = [
             data-rel-now={t('status.rel.now')}
             data-rel-min={t('status.rel.min')}
             data-rel-hour={t('status.rel.hour')}
-            class="mb-4 inline-flex items-center gap-2 rounded-md border border-arena-edge bg-arena-base px-3 py-1.5 text-sm text-arena-muted"
+            class="hw-muted mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--hw-edge)] bg-[var(--hw-raised)] px-3 py-1.5 text-sm"
           >
             <span data-dot class="h-2.5 w-2.5 rounded-full bg-arena-faint"></span>
             <span data-label>{t('status.pending')}</span>
           </span>
           <div>
-            <a href={siteConfig.statusUrl} target="_blank" rel="noreferrer" class="text-sm font-semibold text-arena-accent transition-opacity hover:opacity-80">
+            <a href={siteConfig.statusUrl} target="_blank" rel="noreferrer" class="hw-link text-sm font-semibold">
               {t('eco.status.raw')} →
             </a>
           </div>
@@ -335,15 +327,15 @@ const accountItems = [
   </section>
 </main>
 
-<footer class="bg-arena-base py-12">
-  <div class="container mx-auto flex flex-col gap-6 px-4 md:flex-row md:items-center md:justify-between">
-    <p class="text-sm text-arena-faint">{t('footer.rights')}</p>
-    <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-arena-muted">
-      <a href={siteConfig.docsUrl} target="_blank" rel="noreferrer" class="hover:text-arena-ink">{t('footer.docs')}</a>
-      <a href={siteConfig.demoUrl} target="_blank" rel="noreferrer" class="hover:text-arena-ink">{t('footer.demo')}</a>
-      <a href={siteConfig.repoUrl} target="_blank" rel="noreferrer" class="hover:text-arena-ink">{t('footer.source')}</a>
-      <a href={siteConfig.communityUrl} target="_blank" rel="noreferrer" class="hover:text-arena-ink">{t('footer.community')}</a>
-      <a href={`mailto:${siteConfig.contactEmail}`} class="hover:text-arena-ink">{t('footer.contact')}</a>
+<footer class="border-t border-[var(--hw-edge)] px-5 py-12">
+  <div class="mx-auto flex max-w-[1280px] flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <p class="hw-muted text-sm">{t('footer.rights')}</p>
+    <div class="flex flex-wrap items-center gap-5 text-sm font-medium">
+      <a href={siteConfig.docsUrl} target="_blank" rel="noreferrer" class="hw-footer-link">{t('footer.docs')}</a>
+      <a href={siteConfig.demoUrl} target="_blank" rel="noreferrer" class="hw-footer-link">{t('nav.openArmorial')}</a>
+      <a href={siteConfig.repoUrl} target="_blank" rel="noreferrer" class="hw-footer-link">{t('footer.source')}</a>
+      <a href={siteConfig.communityUrl} target="_blank" rel="noreferrer" class="hw-footer-link">{t('footer.community')}</a>
+      <a href={`mailto:${siteConfig.contactEmail}`} class="hw-footer-link">{t('footer.contact')}</a>
     </div>
   </div>
 </footer>

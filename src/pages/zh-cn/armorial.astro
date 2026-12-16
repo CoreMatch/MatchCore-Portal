@@ -8,6 +8,6 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang, armorial);
 ---
 
-<Layout title={t('meta.title')} description={t('meta.description')} product="armorial" surface="light">
+<Layout title={t('meta.title')} description={t('meta.description')} product="armorial">
   <ArmorialPage pageUi={armorial} />
 </Layout>
