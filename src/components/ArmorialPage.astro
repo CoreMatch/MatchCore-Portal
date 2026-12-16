@@ -1,0 +1,143 @@
+---
+import SiteHeader from './SiteHeader.astro';
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
+import { siteConfig, siteConfigArmorial } from '../site';
+
+interface Props {
+  pageUi?: any;
+}
+
+const { pageUi } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang, pageUi);
+const translatePath = useTranslatedPath(lang);
+
+const navItems = [
+  { name: t('nav.capabilities'), href: '#capabilities' },
+  { name: t('nav.about'), href: '#about' },
+  { name: t('nav.developers'), href: '#developers' },
+];
+
+const capabilities = [
+  { title: t('capabilities.c1.title'), desc: t('capabilities.c1.desc') },
+  { title: t('capabilities.c2.title'), desc: t('capabilities.c2.desc') },
+  { title: t('capabilities.c3.title'), desc: t('capabilities.c3.desc') },
+];
+
+const devLinks = [
+  { title: t('developers.docs.title'), desc: t('developers.docs.desc'), href: siteConfigArmorial.docsUrl },
+  { title: t('developers.repo.title'), desc: t('developers.repo.desc'), href: siteConfigArmorial.repoUrl },
+];
+---
+
+<SiteHeader
+  product="armorial"
+  navItems={navItems}
+  actionHref={siteConfigArmorial.demoUrl}
+  actionLabel={t('nav.openArmorial')}
+  docsUrl={siteConfigArmorial.docsUrl}
+/>
+
+<main>
+  <!-- Hero: left-aligned, one decision -->
+  <section class="px-5 pb-12 pt-16 md:pb-16 md:pt-24">
+    <div class="mx-auto max-w-[920px]">
+      <h1 class="hw-display mb-6 text-4xl font-extrabold leading-[1.05] tracking-[-0.035em] md:text-[56px]">
+        {t('hero.title')}
+      </h1>
+      <p class="hw-muted mb-8 max-w-[640px] text-xl leading-8">{t('hero.lede')}</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a
+          href={siteConfigArmorial.demoUrl}
+          target="_blank"
+          rel="noreferrer"
+          class="hw-btn-primary inline-flex h-11 items-center whitespace-nowrap rounded-full px-5 text-base font-semibold"
+        >
+          {t('nav.openArmorial')}
+        </a>
+        <a href={siteConfigArmorial.docsUrl} target="_blank" rel="noreferrer" class="hw-link text-sm font-medium">
+          {t('hero.docs')} →
+        </a>
+      </div>
+      <a href={translatePath('/')} class="hw-link mt-8 inline-block text-sm font-medium">
+        ← {t('hero.back')}
+      </a>
+    </div>
+  </section>
+
+  <!-- What the account does: paragraph group, no abbreviation tiles -->
+  <section id="capabilities" class="px-5 py-12">
+    <div class="mx-auto max-w-[920px]">
+      <h2 class="mb-6 text-xl font-semibold leading-7">{t('capabilities.title')}</h2>
+      <div class="max-w-[700px] space-y-6">
+        {capabilities.map((item) => (
+          <div>
+            <h3 class="mb-1 text-base font-semibold leading-6">{item.title}</h3>
+            <p class="hw-muted leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="px-5 py-12">
+    <div class="mx-auto grid max-w-[920px] gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+      <div class="min-w-0">
+        <h2 class="mb-6 text-xl font-semibold leading-7">{t('about.title')}</h2>
+        <p class="hw-muted mb-4 leading-relaxed">{t('about.p1')}</p>
+        <p class="hw-muted leading-relaxed">{t('about.p2')}</p>
+      </div>
+      <div class="hw-card min-w-0 space-y-5 p-6">
+        <div>
+          <p class="hw-muted text-sm">{t('nav.docs')}</p>
+          <a href={siteConfigArmorial.docsUrl} target="_blank" rel="noreferrer" class="hw-link mt-1 block break-words font-medium">
+            {siteConfigArmorial.docsUrl}
+          </a>
+        </div>
+        <div>
+          <p class="hw-muted text-sm">{t('nav.openArmorial')}</p>
+          <a href={siteConfigArmorial.demoUrl} target="_blank" rel="noreferrer" class="hw-link mt-1 block break-words font-medium">
+            {siteConfigArmorial.demoUrl}
+          </a>
+        </div>
+        <div>
+          <p class="hw-muted text-sm">{t('nav.source')}</p>
+          <a href={siteConfigArmorial.repoUrl} target="_blank" rel="noreferrer" class="hw-link mt-1 block break-words font-medium">
+            {siteConfigArmorial.repoUrl}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Developers -->
+  <section id="developers" class="px-5 py-12">
+    <div class="mx-auto max-w-[920px]">
+      <h2 class="mb-4 text-xl font-semibold leading-7">{t('developers.title')}</h2>
+      <p class="hw-muted mb-6 max-w-[700px] leading-relaxed">{t('developers.desc')}</p>
+      <div class="grid max-w-[700px] gap-4 sm:grid-cols-2">
+        {devLinks.map((link) => (
+          <a href={link.href} target="_blank" rel="noreferrer" class="hw-card block p-6 transition-colors hover:border-[var(--hw-edge-strong)]">
+            <h3 class="mb-2 text-base font-semibold leading-6">{link.title}</h3>
+            <p class="hw-muted mb-4 text-sm leading-relaxed">{link.desc}</p>
+            <span class="hw-link text-sm font-semibold">{t('developers.action')} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mt-8 border-t border-[var(--hw-edge)] px-5 py-12">
+  <div class="mx-auto flex max-w-[1280px] flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <p class="hw-muted text-sm">{t('footer.armorial.rights')}</p>
+    <div class="flex flex-wrap items-center gap-5 text-sm font-medium">
+      <a href={siteConfigArmorial.docsUrl} target="_blank" rel="noreferrer" class="hw-footer-link">{t('footer.docs')}</a>
+      <a href={siteConfigArmorial.demoUrl} target="_blank" rel="noreferrer" class="hw-footer-link">{t('nav.openArmorial')}</a>
+      <a href={siteConfigArmorial.repoUrl} target="_blank" rel="noreferrer" class="hw-footer-link">{t('footer.source')}</a>
+      <a href={siteConfigArmorial.communityUrl} target="_blank" rel="noreferrer" class="hw-footer-link">{t('footer.community')}</a>
+      <a href={`mailto:${siteConfig.contactEmail}`} class="hw-footer-link">{t('footer.contact')}</a>
+    </div>
+  </div>
+</footer>
