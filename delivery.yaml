@@ -2,7 +2,7 @@
 # 本仓声明静态站点的构建配方与服务意图（static_site 试点，提案见
 # MC-Contract/docs/api/cupbearer-static-sites.md §3）。环境归属字段
 # （manager/域名/install_root/TLS）只来自环境清单的 sites 绑定，不在本文件
-# 声明；environments 段随环境清单稍后补充，本次不含。
+# 声明；验收绑定见 environments.acceptance 指向的环境清单。
 # 令牌只从环境变量读取，秘密不进本文件（见 Grail README）。
 projects:
   matchcore-portal:
@@ -49,3 +49,11 @@ projects:
       required_capabilities: [site_read, site_create, site_bind, site_configure, site_verify, site_restore]
       verification: ["probes / /zh-cn/ /status.json 200", "probe /missing-asset.js 404", "redirects /hrpauth /zh-cn/hrpauth 301"]
       approval_required: false
+environments:
+  # 验收环境（Stage 5 试点）：环境清单在 Cupbearer 环境目录，站点绑定
+  # matchcore-portal → portal.acceptance.test（fixture 容器，非生产）。
+  acceptance:
+    grail_base_url: http://www.lan:2780
+    cupbearer_base_url: http://127.0.0.1:2700
+    env_manifest: ../../maintanance/Cupbearer/deploy/environments/acceptance.yaml
+    platform: static
