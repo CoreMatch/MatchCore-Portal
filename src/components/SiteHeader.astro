@@ -40,7 +40,7 @@ const langLinks = Object.keys(languages).map((l) => ({
 ---
 
 <header class="sticky top-0 z-50 px-5 pt-4 max-[599px]:pt-3">
-  <div class="hw-header-bar mx-auto flex min-h-16 max-w-[1280px] items-center gap-3 rounded-full border px-4 max-[599px]:min-h-14">
+  <div class="hw-header-bar mx-auto flex min-h-16 max-w-[1280px] flex-wrap items-center gap-3 rounded-full border px-4 max-[599px]:min-h-14 max-[599px]:gap-y-2">
     <a href={brandHref} class="flex min-h-11 min-w-11 shrink-0 items-center gap-4 rounded-full" aria-label={name}>
       <img src={symbolSrc} alt="" width="40" height="40" class="h-10 w-10 shrink-0" />
       <span class="hw-brand-name text-lg font-bold tracking-tight max-[599px]:hidden">{name}</span>
@@ -52,7 +52,7 @@ const langLinks = Object.keys(languages).map((l) => ({
       ))}
     </nav>
 
-    <div class="ml-auto flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-2 max-[599px]:gap-1.5">
       {docsUrl && (
         <a href={docsUrl} target="_blank" rel="noreferrer" class="hw-nav-link hidden rounded-full px-3 py-2 text-sm font-medium min-[900px]:block">
           {t('nav.docs')}
@@ -74,7 +74,7 @@ const langLinks = Object.keys(languages).map((l) => ({
         href={actionHref}
         target={actionExternal ? '_blank' : undefined}
         rel={actionExternal ? 'noreferrer' : undefined}
-        class="hw-action inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full px-5 text-sm font-semibold max-[599px]:px-4"
+        class="hw-action inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full px-5 text-sm font-semibold max-[599px]:px-3"
       >
         {actionLabel}
       </a>
@@ -83,7 +83,7 @@ const langLinks = Object.keys(languages).map((l) => ({
         data-menu-btn
         aria-expanded="false"
         aria-controls="hw-menu-panel"
-        class="hw-menu-btn inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-3 text-sm font-medium min-[900px]:hidden"
+        class="hw-menu-btn inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-3 text-sm font-medium max-[599px]:px-2.5 min-[900px]:hidden"
       >
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
