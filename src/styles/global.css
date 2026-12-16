@@ -6,6 +6,8 @@
  * borders, no shadows, no glass, no gradients, near-zero motion.
  */
 @theme {
+  --font-sans: Inter, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-arena-base: #0a0c10;
   --color-arena-panel: #10141a;
   --color-arena-raised: #171d26;
@@ -22,8 +24,131 @@
   --color-arena-bronze: #cd7f32;
 }
 
+/* WEB-FAMILY-SPEC shared web roles (light default). Local --hw-* values;
+   Phase 3 replaces these with the generated @ha/ui web.css. */
+:root {
+  --hw-canvas: #f8f7fb;
+  --hw-surface: #fffbfe;
+  --hw-raised: #ffffff;
+  --hw-text: #1d1b20;
+  --hw-text-secondary: #49454f;
+  --hw-edge: #cac4d0;
+  --hw-edge-strong: #746e80;
+  --hw-success: #236634;
+  --hw-warning: #8f4d00;
+  --hw-error: #b42336;
+  --hw-action: #4f46e5;
+  --hw-action-hover: #4338ca;
+  --hw-action-pressed: #3730a3;
+  --hw-action-label: #ffffff;
+  --hw-shadow-float: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --hw-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-product='armorial'] {
+  --hw-action: #6750a4;
+  --hw-action-hover: #5b4495;
+  --hw-action-pressed: #4f378b;
+  --hw-action-label: #ffffff;
+}
+
+/* Arena dark scenes (home shell until Phase 2a; Modes/Ranking afterwards). */
+[data-surface='arena'] {
+  --hw-canvas: #0a0c10;
+  --hw-surface: #10141a;
+  --hw-raised: #171d26;
+  --hw-text: #e9edf3;
+  --hw-text-secondary: #96a1b3;
+  --hw-edge: #344152;
+  --hw-edge-strong: #76869c;
+  --hw-success: #8cd797;
+  --hw-warning: #f9c76d;
+  --hw-error: #ff9ba9;
+  --hw-action: #e94560;
+  --hw-action-hover: #ff667d;
+  --hw-action-pressed: #ff8294;
+  --hw-action-label: #0a0c10;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+/* Light shell: canvas + a single 4% action tint fading out over 220px. */
+.hw-light {
+  background-color: var(--hw-canvas);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--hw-action) 4%, transparent),
+    transparent
+  );
+  background-size: 100% 220px;
+  background-repeat: no-repeat;
+  color: var(--hw-text);
+}
+.hw-light ::selection {
+  background: color-mix(in srgb, var(--hw-action) 25%, transparent);
+}
+
+.hw-muted {
+  color: var(--hw-text-secondary);
+}
+.hw-card {
+  background: var(--hw-surface);
+  border: 1px solid var(--hw-edge);
+  border-radius: 20px;
+}
+.hw-btn-primary {
+  background: var(--hw-action);
+  color: var(--hw-action-label);
+  transition: background-color 150ms var(--hw-ease);
+}
+.hw-btn-primary:hover {
+  background: var(--hw-action-hover);
+}
+.hw-btn-primary:active {
+  background: var(--hw-action-pressed);
+}
+.hw-link {
+  color: var(--hw-action);
+}
+.hw-link:hover {
+  text-decoration: underline;
+}
+.hw-footer-link {
+  color: var(--hw-text-secondary);
+  transition: color 150ms var(--hw-ease);
+}
+.hw-footer-link:hover {
+  color: var(--hw-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--hw-action);
+  outline-offset: 2px;
+}
+
+/* Chinese headings: no forced Latin tracking, line-height >= 1.25. */
+html[lang='zh-cn'] h1,
+html[lang='zh-cn'] h2,
+html[lang='zh-cn'] h3 {
+  letter-spacing: normal;
+}
+html[lang='zh-cn'] .hw-display {
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* Service status probe chip: colors follow the real probe result.

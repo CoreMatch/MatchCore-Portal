@@ -1,6 +1,6 @@
 ---
-import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
-import { languages } from '../i18n/ui';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import SiteHeader from './SiteHeader.astro';
 import { siteConfig } from '../site';
 
 interface Props {
@@ -10,7 +10,6 @@ interface Props {
 const { pageUi } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang, pageUi);
-const translatePath = useTranslatedPath(lang);
 
 const usageUrl = `${siteConfig.repoUrl}/blob/main/USAGE.md`;
 
@@ -62,51 +61,13 @@ const accountItems = [
 ---
 
 <!-- Top bar -->
-<header class="sticky top-0 z-50 w-full border-b border-arena-edge bg-arena-base/95 backdrop-blur-md">
-  <div class="container mx-auto flex h-16 items-center justify-between px-4">
-    <a href={translatePath('/')} class="flex items-center gap-2">
-      <div class="flex h-8 w-8 items-center justify-center rounded-md bg-arena-accent font-bold text-white">M</div>
-      <span class="text-xl font-bold tracking-tight text-arena-ink">{siteConfig.projectName}</span>
-    </a>
-
-    <nav class="hidden items-center gap-8 lg:flex">
-      {navItems.map((item) => (
-        <a href={item.href} class="text-sm font-medium text-arena-muted transition-colors hover:text-arena-ink">
-          {item.name}
-        </a>
-      ))}
-    </nav>
-
-    <div class="flex items-center gap-3">
-      <div class="flex items-center gap-1 border-r border-arena-edge pr-3">
-        {Object.entries(languages).map(([l]) => (
-          <a
-            href={translatePath(Astro.url.pathname.replace(`/${lang}`, '') || '/', l)}
-            class={`rounded-md px-2 py-1 text-xs transition-colors ${lang === l ? 'bg-arena-raised font-bold text-arena-ink' : 'text-arena-faint hover:text-arena-ink'}`}
-          >
-            {l === 'zh-cn' ? '中' : 'EN'}
-          </a>
-        ))}
-      </div>
-      <a
-        href={siteConfig.demoUrl}
-        target="_blank"
-        rel="noreferrer"
-        class="hidden rounded-md border border-arena-edge-strong px-4 py-2 text-sm font-medium text-arena-ink transition-colors hover:border-arena-faint sm:block"
-      >
-        {t('nav.login')}
-      </a>
-      <a
-        href={siteConfig.demoUrl}
-        target="_blank"
-        rel="noreferrer"
-        class="rounded-md bg-arena-accent px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-      >
-        {t('nav.signup')}
-      </a>
-    </div>
-  </div>
-</header>
+<SiteHeader
+  product="matchcore"
+  navItems={navItems}
+  actionHref={siteConfig.demoUrl}
+  actionLabel={t('nav.openArmorial')}
+  docsUrl={siteConfig.docsUrl}
+/>
 
 <main>
   <!-- Hero -->
