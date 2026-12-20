@@ -1,0 +1,58 @@
+{
+  "id": "matchcore-org",
+  "name": "MatchCore",
+  "version": "2.0.0",
+  "updated": "2026-12-20",
+  "canonicalPath": "matchcore/MatchCore-Portal/brand/",
+  "canvas": 1000,
+  "grid": 10,
+  "colors": {
+    "primary": "#4F46E5",
+    "ink": "#121826",
+    "paper": "#F5F7FA",
+    "accent": null
+  },
+  "variants": [
+    "primary-color",
+    "mono-black",
+    "reverse-white"
+  ],
+  "symbol": {
+    "source": "source/symbol.svg"
+  },
+  "wordmark": {
+    "source": "source/wordmark.svg",
+    "outlined": true,
+    "height": 400
+  },
+  "minSize": {
+    "symbol": 16,
+    "horizontal": 96,
+    "stacked": 64,
+    "favicon": 16
+  },
+  "owners": {
+    "product": "MatchCore (to be assigned)",
+    "design": "design agent",
+    "brand": "to be assigned",
+    "legal": "to be assigned"
+  },
+  "usageRestrictions": {
+    "primaryColor": [
+      "MUST NOT be placed on 50% grey #808080 (contrast 1.59:1)"
+    ],
+    "monoBlackPrint": [
+      "print mono-black is pure black K=100; digital mono-black is #000000"
+    ],
+    "appiconAndMaskable": [
+      "opaque background by platform requirement (spec 9.4.4/9.4.5); not transparent PNG"
+    ]
+  },
+  "brandArchitecture": {
+    "role": "mother brand / org identity",
+    "child": "MatchCore Arena",
+    "wordmarkScope": "MatchCore",
+    "note": "Arena carries the ARENA wordmark; side by side the two read as MatchCore Arena."
+  },
+  "deprecated": false
+}

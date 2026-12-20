@@ -1,3 +1,7 @@
+# 2.0.0
+
+Run `python3 brand/scripts/check.py` to check the current exports. The original report below applies to 1.x only.
+
 # MatchCore org 标识检查报告（V01–V24）
 
 - 检查日期：2026-12-02
