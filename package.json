@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "node scripts/status-snapshot.mjs",
+    "postbuild": "node scripts/sync-brand.mjs && node scripts/status-snapshot.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
