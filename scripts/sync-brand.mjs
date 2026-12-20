@@ -2,10 +2,12 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
-async function download(url, headers = {}) {
+// One manifest checks the pair of files even if main changes mid-build.
+async function download(path) {
+  const url = `https://raw.githubusercontent.com/CoreMatch/Armorial-Core/main/brand/${path}`;
   for (let attempt = 1; ; attempt++) {
     try {
-      const response = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
+      const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
       if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
       return Buffer.from(await response.arrayBuffer());
     } catch (error) {
@@ -15,16 +17,7 @@ async function download(url, headers = {}) {
   }
 }
 
-async function copyBrand(repo, id, variant, favicon) {
-  // Resolve main once so a concurrent push cannot mix two versions.
-  let read = path => readFile(`brand/${path}`);
-  if (repo) {
-    const revision = (await download(`https://api.github.com/repos/CoreMatch/${repo}/commits/main`,
-      { Accept: 'application/vnd.github.sha' })).toString().trim();
-    if (!/^[0-9a-f]{40}$/.test(revision)) throw new Error(`Invalid revision for ${repo}`);
-    console.log(`[brand] ${repo}@${revision}`);
-    read = path => download(`https://raw.githubusercontent.com/CoreMatch/${repo}/${revision}/brand/${path}`);
-  }
+async function copyBrand(read, id, variant, favicon) {
   const manifest = JSON.parse(await read(`${id}-manifest.json`));
   const symbol = `${id}-symbol-${variant}.svg`;
   const files = [[`svg/${symbol}`, `brand/${symbol}`], ['favicon/favicon.ico', favicon]];
@@ -40,5 +33,5 @@ async function copyBrand(repo, id, variant, favicon) {
   }));
 }
 
-await copyBrand('Armorial-Core', 'armorial', 'primary-color', 'brand/armorial-favicon.ico');
-await copyBrand(null, 'matchcore-org', 'primary-color', 'favicon.ico');
+await copyBrand(download, 'armorial', 'primary-color', 'brand/armorial-favicon.ico');
+await copyBrand(path => readFile(`brand/${path}`), 'matchcore-org', 'primary-color', 'favicon.ico');
